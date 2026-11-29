@@ -1,4 +1,4 @@
-class project {
+export class project {
     constructor(name){
         this.id=crypto.randomUUID();
         this.name=name;
