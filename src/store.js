@@ -16,9 +16,18 @@ class store {
 
     addProject(name){
 
+        newProj = new Project(name);
+        this.projects.push(newProj);
+
     }
 
     removeProject(name){
+
+        for (let i = 0; i<this.projects.length; i++){
+            if (this.projects[i].name == name){
+                this.projects.splice(i,1);
+            }
+        }
 
     }
 
