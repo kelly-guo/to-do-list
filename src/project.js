@@ -5,6 +5,12 @@ export class project {
         this.todos= [];
     }
 
+    constructor(name,todos,id){
+        this.id=id;
+        this.name=name;
+        this.todos= todos;
+    }
+
     addTodo(todo){
         this.todos.push(todo);
     }
