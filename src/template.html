@@ -29,6 +29,51 @@
             <ul id="todo-list"></ul>
         </main>
     </div>
+
+    <dialog id="todo-dialog">
+        <form id="todo-form">
+            <input type="hidden" name="id">
+
+            <label>
+                Title
+                <input type="text" name="title" required>
+            </label>
+
+            <label>
+                Description
+                <textarea name="description" rows="3"></textarea>
+            </label>
+
+            <label>
+                Notes
+                <textarea name="notes" rows="2"></textarea>
+            </label>
+
+            <label>
+                Due Date
+                <input type="date" name="dueDate" required>
+            </label>
+
+            <label>
+                Priority
+                <select name="priority">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </label>
+
+            <label>
+                Project
+                <select name="projectId"></select>
+            </label>
+
+            <div class="dialog-action">
+                <button type="button" id="cancel-btn">Cancel</button>
+                <button type="submit">Save</button>
+            </div>
+        </form>
+    </dialog>
     
 </body>
 </html>
