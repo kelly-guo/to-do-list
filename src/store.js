@@ -31,5 +31,9 @@ class store {
 
     }
 
+    getProjects(){
+        return this.projects;
+    }
+
 
 }
