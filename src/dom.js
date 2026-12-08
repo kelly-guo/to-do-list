@@ -49,3 +49,25 @@ function renderProjects() {
     
 
 }
+
+function renderTodos(){
+    todoList.textContent = "";
+
+    const project = store.getCurrentProject()
+    projectTitle.textContent=project.name;
+
+    if (project.todos.length===0){
+        const empty = document.createElement("li")
+        empty.classList.add("empty")
+        empty.textContent="Nothing here yet"
+        todoList.append(empty)
+        return;
+    }
+
+    for (const todo of project.todos){
+        todoList.append(createTodoElement(todo));
+    }
+}
+function createTodoElement(todo) {
+
+}

@@ -35,5 +35,9 @@ class store {
         return this.projects;
     }
 
+    getCurrentProject(){
+        return projects[this.currentId];
+    }
+
 
 }
