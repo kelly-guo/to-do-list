@@ -68,6 +68,46 @@ function renderTodos(){
         todoList.append(createTodoElement(todo));
     }
 }
+
 function createTodoElement(todo) {
+    
+    const li = document.createElement("li")
+    li.classList.add("todo",`priority-${todo.priority}`)
+    if (todo.complete) li.classList.add("complete")
+    li.dataset.id=todo.id
+
+
+    //collapsed
+    const row = document.createElement("div")
+    row.classList.add("todo-row")
+
+    const check = document.createElement("input")
+    check.type="checkbox"
+    check.classList.add("todo-check")
+    check.checked=todo.complete
+
+    const title = document.createElement("span")
+    title.textContent=todo.title
+    title.classList.add("todo-title")
+
+    const due = document.createElement("span")
+    due.textContent=formatDate(todo.date)
+    due.classList.add("todo-due")
+
+    const deleteBtn = document.createElement("button")
+    deleteBtn.textContent="x"
+    deleteBtn.type="button"
+    deleteBtn.classList.add("delete-todo")
+    
+    row.append(check,title,due,deleteBtn)
+    li.append(row)
+
+    //expanded
+
+
+
+}
+
+function formatDate(date){
 
 }
