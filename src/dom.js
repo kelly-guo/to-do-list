@@ -103,6 +103,27 @@ function createTodoElement(todo) {
     li.append(row)
 
     //expanded
+    if (expandedIds.has(todo.id)){
+        const details = document.createElement("div")
+        details.classList.add("todo-details")
+
+        const description = document.createElement("p")
+        description.textContent = todo.description || "No description"
+
+        const notes = document.createElement("p")
+        notes.classList.add("todo-notes")
+        notes.textContent = todo.notes ? `Notes: ${todo.notes}` : "No notes"
+
+        const editBtn = document.createElement("button")
+        editBtn.type="button"
+        editBtn.classList.add("edit-todo")
+        editBtn.textContent="Edit"
+
+        details.append(details,description,notes,editBtn)
+        li.append(details)
+
+        
+    }
 
 
 
