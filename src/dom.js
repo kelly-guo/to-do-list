@@ -131,4 +131,9 @@ function createTodoElement(todo) {
 
 function formatDate(date){
 
+    if (!date) return "No date"
+    const day = parseISO(date)
+    if (!isValid(day)) return "No date"
+    return format(day, "MMM d")
+
 }
