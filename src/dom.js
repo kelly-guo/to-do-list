@@ -137,3 +137,30 @@ function formatDate(date){
     return format(day, "MMM d")
 
 }
+
+function openTodoForm(todo = null){
+    const select = todoForm.elements.projectId
+    select.textContent=""
+
+    for (const project of store.getProjects()){
+        const option = document.createElement("option")
+        option.value=project.id
+        option.textContent=project.name
+        select.append(option)
+    }
+
+    if (todo){
+        todoForm.elements.id.value=todo.id
+        todoForm.elements.title.value       = todo.title;
+        todoForm.elements.description.value = todo.description;
+        todoForm.elements.notes.value       = todo.notes;
+        todoForm.elements.dueDate.value     = todo.dueDate;
+        todoForm.elements.priority.value    = todo.priority;
+        select.value                        = store.currentProjectId;
+    } else {
+        todoForm.reset()
+        select.value = store.currentProjectId
+    }
+
+    dialog.showModal();
+}
