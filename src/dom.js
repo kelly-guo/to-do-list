@@ -164,3 +164,29 @@ function openTodoForm(todo = null){
 
     dialog.showModal();
 }
+
+function bindEvents(){
+    projectList.addEventListener("click", (e) =>{
+        const item = e.target.closest(".project-item")
+        if (!item) return
+        const id = item.dataset.id
+
+        if (e.target.matches(".delete-project")) {
+            store.removeProject(id)
+        } else {
+            store.setCurrentProject(id);
+        }
+
+        render();
+    })
+}
+
+projectForm.addEventListener("submit", (e) =>{
+    e.preventDefault()
+    const name = new FormData(projectForm).get("name").trim()
+    if (!name) return
+    const project = store.addProject(name)
+    store.setCurrentProject(project.id)
+    projectForm.reset()
+    render();
+});
