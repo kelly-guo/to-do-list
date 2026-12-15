@@ -190,3 +190,24 @@ projectForm.addEventListener("submit", (e) =>{
     projectForm.reset()
     render();
 });
+
+todoList.addEventListener("click",(e) =>{
+    const item = e.target.closest(".todo")
+    if (!item) return
+    const id = item.dataset.id
+    const projectId = store.currentProjectId
+
+    if (e.target.matches(".todo-check")){
+        store.toggleTodo(projectId,id)
+        
+    } else if (e.target.matches(".delete-todo")) {
+        store.removeTodo(projectId, id);
+        expandedIds.delete(id);
+    } else if (e.target.matches(".edit-todo")) {
+        openTodoForm(store.getCurrentProject().getTodo(id));
+        return;                              // nothing to re-render yet
+    } else {
+        expandedIds.has(id) ? expandedIds.delete(id) : expandedIds.add(id);
+    }
+    render();
+})
