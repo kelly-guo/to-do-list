@@ -179,7 +179,7 @@ function bindEvents(){
 
         render();
     })
-}
+
 
 projectForm.addEventListener("submit", (e) =>{
     e.preventDefault()
@@ -211,3 +211,27 @@ todoList.addEventListener("click",(e) =>{
     }
     render();
 })
+
+addTodoBtn.addEventListener("click", () => openTodoForm())
+cancelBtn.addEventListener("click", () =>dialog.closest())
+
+todoForm.addEventListener("submit", (e) => {
+
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(todoForm))
+    data = {id,title,description,notes,dueDate,priority,projectId}
+
+    if (data.id) {
+        store.updateTodo(data.projectId,data.id,data);
+    } else {
+        store.addTodo(data.projectId, data)
+    }
+
+    dialog.close()
+    render()
+
+
+
+});
+
+}
