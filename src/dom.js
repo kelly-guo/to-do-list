@@ -235,3 +235,8 @@ todoForm.addEventListener("submit", (e) => {
 });
 
 }
+
+export function initDom() { 
+    bindEvents();
+    render();
+}
