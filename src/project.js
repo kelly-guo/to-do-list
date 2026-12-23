@@ -1,4 +1,4 @@
-export class project {
+export class Project {
     constructor(name){
         this.id=crypto.randomUUID();
         this.name=name;
@@ -11,16 +11,18 @@ export class project {
         this.todos= todos;
     }
 
-    addTodo(todo){
-        this.todos.push(todo);
+    removeTodo(id) {
+        const index = this.todos.findIndex(t => t.id === id);
+        if (index !== -1) this.todos.splice(index, 1);
     }
 
-    removeTodo(id){
-        this.todos.splice(id,1);
-
+    getTodo(id) {
+        return this.todos.find(t => t.id === id);
+    }
+   
+    update(changes){
+        Object.assign(this,changes)
     }
 
-    getTodo(id){
-        return this.todos[id];
-    }
+
 }

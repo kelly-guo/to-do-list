@@ -1,17 +1,15 @@
 import { project, Project } from "./project.js";
 
-class store {
+export class Store {
 
-    constructor(){
-    this.projects=null
-    this.currentId=null;
-
-    project = new Project("default")
-
-    this.projects.push(project)
-    this.currentId=project.id;
-
+    constructor() {
+    this.projects = load();
+    if (this.projects.length === 0) {
+        this.projects.push(new Project("Default"));
+        save(this.projects);
     }
+    this.currentProjectId = this.projects[0].id;
+}
     
 
     addProject(name){
@@ -21,22 +19,39 @@ class store {
 
     }
 
-    removeProject(name){
-
-        for (let i = 0; i<this.projects.length; i++){
-            if (this.projects[i].name == name){
-                this.projects.splice(i,1);
-            }
-        }
-
-    }
+    removeProject(id) {
+    if (this.projects[0].id === id) return; // keep the default
+    this.projects = this.projects.filter(p => p.id !== id);
+    if (this.currentProjectId === id) this.currentProjectId = this.projects[0].id;
+    save(this.projects);
+}
 
     getProjects(){
         return this.projects;
     }
 
     getCurrentProject(){
-        return projects[this.currentId];
+        return this.projects.find(p=>p.id === this.currentProjectId)
+    }
+
+    setCurrentProject(id) {
+        this.currentProjectId=id
+    }
+
+    addTodo(projectId,todoData){
+        
+    }
+    
+    removeTodo(projectId,todoData){
+
+    }
+
+    toggleTodo(projectId,todoData){
+        
+    }
+
+    updateTodo(projectId,todoData,changes){
+        
     }
 
 
