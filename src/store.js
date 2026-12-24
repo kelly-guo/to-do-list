@@ -10,6 +10,7 @@ export class Store {
     }
     this.currentProjectId = this.projects[0].id;
 }
+
     
 
     addProject(name){
@@ -17,6 +18,10 @@ export class Store {
         newProj = new Project(name);
         this.projects.push(newProj);
 
+    }
+
+    findProject(id){
+        return this.projects.find((p) => p.id === id);
     }
 
     removeProject(id) {
@@ -42,17 +47,31 @@ export class Store {
         
     }
     
-    removeTodo(projectId,todoData){
+    removeTodo(projectId,todoId){
+        const project = this.findProject(projectId)
+        if (!project) return;
+        project.removeTodo(todoId)
+        save(this.projects)
 
     }
 
-    toggleTodo(projectId,todoData){
+    toggleTodo(projectId,todoId){
+        const todo = this.findProject(projectId)?.getTodo(todoId);
+        if (!todo) return
+        todo.toggleComplete()
+        save(this.projects)
         
     }
 
-    updateTodo(projectId,todoData,changes){
+    updateTodo(projectId,todoId,changes){
+        const todo = this.findProject(projectId)?.getTodo(todoId);
+        if (!todo) return
+
+        todo.update(changes)
+        save(this.changes)
         
     }
 
 
 }
+export const store = new Store();
