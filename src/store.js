@@ -44,6 +44,16 @@ export class Store {
     }
 
     addTodo(projectId,todoData){
+
+        const project= this.findProject(projectId)
+        if (!project) return
+
+        const {id, projectId: _ignored, ...rest} = todoData;
+
+        const todo = new Todo(rest)
+        project.addTodo(todo)
+        save(this.projects)
+        return todo;
         
     }
     
