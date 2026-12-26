@@ -1,14 +1,13 @@
 export class Project {
-    constructor(name){
-        this.id=crypto.randomUUID();
-        this.name=name;
-        this.todos= [];
-    }
 
-    constructor(name,todos,id){
+    constructor(name,todos=[],id=crypto.randomUUID()){
         this.id=id;
         this.name=name;
         this.todos= todos;
+    }
+
+    addTodo(todo){
+        this.todos.push(todo)
     }
 
     removeTodo(id) {
@@ -20,9 +19,7 @@ export class Project {
         return this.todos.find(t => t.id === id);
     }
    
-    update(changes){
-        Object.assign(this,changes)
-    }
+   
 
 
 }

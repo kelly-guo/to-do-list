@@ -1,4 +1,6 @@
-import { project, Project } from "./project.js";
+import { Project } from "./project.js";
+import { Todo } from "./todo.js";
+import { save, load } from "./storage.js";
 
 export class Store {
 
@@ -15,8 +17,10 @@ export class Store {
 
     addProject(name){
 
-        newProj = new Project(name);
+        const newProj = new Project(name);
         this.projects.push(newProj);
+        save(this.projects)
+        return newProj
 
     }
 
@@ -78,7 +82,7 @@ export class Store {
         if (!todo) return
 
         todo.update(changes)
-        save(this.changes)
+        save(this.projects)
         
     }
 

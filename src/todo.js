@@ -17,4 +17,11 @@ export class Todo {
     setPriority(p){
         this.priority=p;
     }
+
+    update(changes) {
+    const allowed = ["title", "description", "dueDate", "priority", "notes"];
+    for (const key of allowed) {
+        if (key in changes) this[key] = changes[key];
+    }
+}
 }

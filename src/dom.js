@@ -23,16 +23,17 @@ function render() {
 function renderProjects() {
     projectList.textContent="";
 
-    store.getProjects().array.forEach((project,index) => {
+    store.getProjects().forEach((project,index) => {
 
-        const li = document.querySelector("li");
+        const li = document.createElement("li");
         li.dataset.id=project.id
         li.classList.add("project-item");
-        if (project.id===store.currentId) li.classList.add("active")
+        if (project.id===store.currentProjectId) li.classList.add("active")
         
         const name=document.createElement("span");
         name.classList.add("project-name")
         name.textContent=project.name
+        li.append(name)
 
         if (index!==0){
             const deleteButton = document.createElement("button")
@@ -73,7 +74,7 @@ function createTodoElement(todo) {
     
     const li = document.createElement("li")
     li.classList.add("todo",`priority-${todo.priority}`)
-    if (todo.complete) li.classList.add("complete")
+    if (todo.completed) li.classList.add("completed")
     li.dataset.id=todo.id
 
 
@@ -91,7 +92,7 @@ function createTodoElement(todo) {
     title.classList.add("todo-title")
 
     const due = document.createElement("span")
-    due.textContent=formatDate(todo.date)
+    due.textContent=formatDate(todo.dueDate)
     due.classList.add("todo-due")
 
     const deleteBtn = document.createElement("button")
@@ -119,11 +120,13 @@ function createTodoElement(todo) {
         editBtn.classList.add("edit-todo")
         editBtn.textContent="Edit"
 
-        details.append(details,description,notes,editBtn)
+        .append(details,description,notes,editBtn)
         li.append(details)
 
         
     }
+
+    return li;
 
 
 
@@ -213,7 +216,7 @@ todoList.addEventListener("click",(e) =>{
 })
 
 addTodoBtn.addEventListener("click", () => openTodoForm())
-cancelBtn.addEventListener("click", () =>dialog.closest())
+cancelBtn.addEventListener("click", () =>dialog.close())
 
 todoForm.addEventListener("submit", (e) => {
 
