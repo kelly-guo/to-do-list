@@ -1,6 +1,5 @@
 import { format, parseISO, isValid } from "date-fns";
 import { store } from "./store.js";
-import { project } from "./project.js";
 
 const projectForm = document.querySelector("#project-form")
 const projectList = document.querySelector("#project-list")
@@ -85,7 +84,7 @@ function createTodoElement(todo) {
     const check = document.createElement("input")
     check.type="checkbox"
     check.classList.add("todo-check")
-    check.checked=todo.complete
+    check.checked=todo.completed
 
     const title = document.createElement("span")
     title.textContent=todo.title
@@ -120,7 +119,7 @@ function createTodoElement(todo) {
         editBtn.classList.add("edit-todo")
         editBtn.textContent="Edit"
 
-        .append(details,description,notes,editBtn)
+        details.append(description, notes, editBtn);
         li.append(details)
 
         
@@ -222,7 +221,6 @@ todoForm.addEventListener("submit", (e) => {
 
     e.preventDefault();
     const data = Object.fromEntries(new FormData(todoForm))
-    data = {id,title,description,notes,dueDate,priority,projectId}
 
     if (data.id) {
         store.updateTodo(data.projectId,data.id,data);

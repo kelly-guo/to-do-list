@@ -36,14 +36,13 @@ const STORAGE_KEY = "todoApp.projects";
     }
 
     function reviveTodo(data){
-        const todos = Array.isArray(data) ? data.todos.map(reviveTodo) : [];
-        return new Project(data.name,todos,data.id)
-        
+        return new Todo(data);
+
 
     }
 
     function reviveProject(data){
         const todos = Array.isArray(data.todos) ? data.todos.map(reviveTodo) : [];
-        return new Project(data.name,data.todos,data.id);
+        return new Project(data.name,todos,data.id);
         
     }
