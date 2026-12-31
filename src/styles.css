@@ -226,4 +226,66 @@ select:focus {
 }
 
 /* ---------- todos ---------- */
+#todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.todo {
+    background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s;
+
+}
+
+.todo:hover {
+  transform: translateY(-1px);
+}
+
+.todo.priority-high   { border-left-color: var(--high); }
+.todo.priority-medium { border-left-color: var(--medium); }
+.todo.priority-low    { border-left-color: var(--low); }
+
+.todo-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+
+}
+
+.todo-check {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+  cursor: pointer;
+
+}
+
+
+.todo-title {
+    flex: 1;
+    font-weight: 500;
+}
+
+.todo-due {
+    font-size: 0.85rem;
+    color: var(--muted);
+  white-space: nowrap;
+}
+
+.todo.completed {
+    opacity: 0.65
+}
+
+.todo.completed .todo-title {
+    text-decoration: line-through;
+    color: var(--muted);
+}
 
