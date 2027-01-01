@@ -289,3 +289,42 @@ select:focus {
     color: var(--muted);
 }
 
+.todo-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 16px 16px 46px;
+    border-top: 1px dashed var(--border);
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.todo-notes {
+    font-size: 0.85rem;
+    font-style: italic;
+
+}
+
+.edit-todo {
+    align-self: flex-start;
+    background: var(--accent-soft);
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-weight: 500;
+}
+
+.edit-todo:hover {
+  filter: brightness(0.96);
+}
+
+.empty {
+
+    text-align: center;
+    color: var(--muted);
+    padding: 48px 16px;
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+
+}
+
